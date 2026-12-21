@@ -47,3 +47,7 @@ function Gridap.Arrays.evaluate!(_, f::FieldGradient{1,<:TorusMap}, x::Point)
     θs*r*cos(θ)*sin(φ),  φt*ρ*cos(φ),
     -θs*r*sin(θ),        0.0)
 end
+
+Gridap.Arrays.evaluate!(_, f::FieldPartialDerivatives{1,<:TorusMap}, x::Point) =
+  ProductTensorValue{SymNTensorValue{Tuple{Cov(2)}},ContraVectorValue{Con(3)}}(
+    Tuple(evaluate(∇(f.object), x)))

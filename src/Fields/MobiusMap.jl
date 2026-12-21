@@ -48,3 +48,7 @@ function Gridap.Arrays.evaluate!(cache, f::FieldGradient{1,<:MobiusMap}, xs::Abs
   end
   cache.array
 end
+
+Gridap.Arrays.evaluate!(_, f::FieldPartialDerivatives{1,<:MobiusMap}, x::Point) =
+  ProductTensorValue{SymNTensorValue{Tuple{Cov(2)}},ContraVectorValue{Con(3)}}(
+    Tuple(_mobius_jac(f.object.radius, f.object.half_width, f.object.theta_offset, x)))

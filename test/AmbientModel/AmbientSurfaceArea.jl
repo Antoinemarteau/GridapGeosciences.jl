@@ -139,11 +139,12 @@ end
 ########## Volume form ########
 ################################################################################
 
-# `⋆` is handed the metric of the triangulation, so `μ` is `√|det g| dx¹∧dx²` on
-# the parametric model, built with `DG_calc=true`, and `dx¹∧dx²` on the ambient
-# one, whose area element the cell map supplies. Neither needs `MeasureCellField`.
+# `1` is a 0-form of the space the model's points lie in, and `★` is handed the
+# metric of the triangulation: `μ` is `√|det g| dx¹∧dx²` on the parametric model,
+# built with `DG_calc=true`, and the area form of the tangent planes, in the
+# components of ℝ³, on the ambient one. Neither needs `MeasureCellField`.
 
-volume_form(Ω) = ★(CellField(ExteriorFormValue{0,Cov(num_cell_dims(Ω))}(1.0), Ω))
+volume_form(Ω) = ★(CellField(ExteriorFormValue{0,Cov(num_point_dims(Ω))}(1.0), Ω))
 
 function compute_surface_area_volume_form(model, degree::Int)
   Ω = Triangulation(model)

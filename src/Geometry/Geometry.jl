@@ -10,6 +10,7 @@ import Gridap.Geometry: Grid, GridView
 import Gridap.Geometry: get_cell_metric, get_cell_inv_metric
 import GridapGeosciences.Helpers: J
 import GridapGeosciences.Fields: CubedSphereMap, CubedSphereWithThicknessMap
+using Gridap.TensorValues: ProductTensorValue, SymNTensorValue, ContraVectorValue, Cov, Con
 
 include("CoarseMeshes.jl")
 include("CylinderMesh.jl")

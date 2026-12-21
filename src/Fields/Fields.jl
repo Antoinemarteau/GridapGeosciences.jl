@@ -7,6 +7,7 @@ using Gridap.Algebra, Gridap.FESpaces
 
 import Gridap.TensorValues: symmetric_part, SymTensorValue, ThirdOrderTensorValue, contracted_product
 import Gridap.TensorValues: Cov, Con
+using Gridap.TensorValues: ProductTensorValue, SymNTensorValue, ContraVectorValue
 
 include("Cartesian2SphericalMap.jl")
 export Cartesian2SphericalMap

@@ -133,3 +133,9 @@ function Gridap.Arrays.evaluate!(cache, f::FieldGradient{2,<:CubedSphereWithThic
   end
   cache.array
 end
+
+# ── FieldPartialDerivatives{1} of CubedSphereWithThicknessMap ─────────────────
+
+Gridap.Arrays.evaluate!(_, f::FieldPartialDerivatives{1,<:CubedSphereWithThicknessMap}, x::Point{3}) =
+  ProductTensorValue{SymNTensorValue{Tuple{Cov(3)}},ContraVectorValue{Con(3)}}(
+    Tuple(_csphere3d_jac(f.object.panel, f.object.radius, f.object.thickness, x)))

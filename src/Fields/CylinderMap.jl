@@ -37,3 +37,7 @@ function Gridap.Arrays.evaluate!(cache, f::FieldGradient{1,<:CylinderMap}, xs::A
   end
   cache.array
 end
+
+Gridap.Arrays.evaluate!(_, f::FieldPartialDerivatives{1,<:CylinderMap}, x::Point) =
+  ProductTensorValue{SymNTensorValue{Tuple{Cov(2)}},ContraVectorValue{Con(3)}}(
+    Tuple(_cyl_jac(f.object.radius, x)))

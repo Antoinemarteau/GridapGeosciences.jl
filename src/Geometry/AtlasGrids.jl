@@ -43,6 +43,9 @@ function Gridap.Arrays.evaluate!(cache, ::IdentityFieldGrad{D}, xs::AbstractArra
 end
 
 Gridap.Fields.gradient(::IdentityField{D}) where D = IdentityFieldGrad{D}()
+Gridap.Arrays.evaluate!(_, ::FieldPartialDerivatives{1,<:IdentityField{D}}, x::Point{D}) where D =
+  ProductTensorValue{SymNTensorValue{Tuple{Cov(D)}},ContraVectorValue{Con(D)}}(
+    Tuple(one(TensorValue{D,D,Float64})))
 
 # ============================================================
 # ManifoldStyle trait
