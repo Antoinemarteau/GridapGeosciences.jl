@@ -17,6 +17,8 @@ using GridapGeosciences
 using Gridap
 using Gridap.Helpers
 using Gridap.Geometry
+using Gridap.TensorValues
+using Test
 import GridapGeosciences.Geometry: get_cell_ambient_maps
 
 ## Velocity field in tangent space of sphere
@@ -92,5 +94,19 @@ n_tilde_plus = n_tilde.plus
 n_tilde_minus = n_tilde.minus
 @check all((n_tilde_plus)(pts) .≈ -(n_tilde_minus)(pts))
 
+### The trace of a form on Λ is its pullback by the facet map of the plus side,
+### in the chart of the plus cell, while the components of the minus side are in
+### the chart of the other panel: `trΛ(jump(w))` and `trΛ(mean(w))` mix two
+### charts. `w = 𝑑fh` of a continuous 0-form has a continuous tangential
+### component, so the trace of its jump is zero and the trace of its mean is
+### that of its plus side.
+reffe_0 = ReferenceFE(QUAD, :Q⁻, 1, 0, Float64; nodal=true)
+f_cf = Operation(X -> ExteriorFormValue{0,Cov(2)}(X[1] + X[2]*X[3]))(AmbientMapCellField(Ω))
+w = 𝑑(interpolate(f_cf, FESpace(model, reffe_0)))
+trΛ = get_trace_operator(Λ, Ω)
+
+max_abs(a) = maximum(v -> maximum(p -> abs(p[1]), v), a)
+@test_broken max_abs(trΛ(jump(w))(pts)) < 1.0e-12
+@test_broken max_abs(map(-, trΛ(mean(w))(pts), trΛ(w.plus)(pts))) < 1.0e-12
 
 end  # module
