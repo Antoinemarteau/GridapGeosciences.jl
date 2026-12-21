@@ -5,7 +5,7 @@ is equvialent to the surface area computed by the
    serial ambient model: = ∫ᵧ 1
 
 The last section computes the same area as the integral of the volume form
-   = ∫ᵧ μ,   μ = ⋆1,
+   = ∫ᵧ μ,   μ = ★1,
 which is one weak form for both atlases.
 """
 
@@ -143,7 +143,7 @@ end
 # the parametric model, built with `DG_calc=true`, and `dx¹∧dx²` on the ambient
 # one, whose area element the cell map supplies. Neither needs `MeasureCellField`.
 
-volume_form(Ω) = ⋆(CellField(ExteriorFormValue{0,Cov(num_cell_dims(Ω))}(1.0), Ω))
+volume_form(Ω) = ★(CellField(ExteriorFormValue{0,Cov(num_cell_dims(Ω))}(1.0), Ω))
 
 function compute_surface_area_volume_form(model, degree::Int)
   Ω = Triangulation(model)

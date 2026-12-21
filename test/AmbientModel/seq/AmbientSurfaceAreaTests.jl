@@ -10,7 +10,7 @@ for radius in radii
   AmbientSurfaceArea.main(parametric_models, ambient_models)
 end
 
-## Volume form: the parametric metric is read by `⋆` only with DG_calc=true
+## Volume form: the parametric metric is read by `★` only with DG_calc=true
 for radius in radii
   ambient_models = generate_refined_models(n_ref_lvls, CubedSphereMesh(radius), ExtrinsicManifold())
   parametric_models = generate_refined_models(n_ref_lvls, CubedSphereMesh(radius),
